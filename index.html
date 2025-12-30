@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workbook 6.2: Wearables & Monitoring - Module 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2C5F7D;
+            --light-blue: #52B5E5;
+            --accent-purple: #7B1FA2;
+            --success-green: #2C5F2D;
+            --warning-yellow: #FFC107;
+            --danger-red: #C62828;
+            --page-bg: #F8F9FA;
+            --text-dark: #212529;
+            --text-light: #6C757D;
+        }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: var(--text-dark); background: var(--page-bg); }
+        .header { background: linear-gradient(135deg, var(--accent-purple) 0%, var(--primary-blue) 100%); color: white; padding: 40px 20px; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .header-meta { margin-top: 15px; font-size: 1.1rem; opacity: 0.95; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .info-section { background: white; padding: 30px; border-radius: 12px; margin: 30px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .section-title { font-size: 1.8rem; color: var(--primary-blue); margin-bottom: 20px; border-bottom: 3px solid var(--light-blue); padding-bottom: 10px; }
+        .objective-list { list-style: none; margin: 20px 0; }
+        .objective-list li { padding: 12px; margin: 10px 0; background: var(--page-bg); border-left: 4px solid var(--success-green); padding-left: 20px; }
+        .exercise-box { background: white; padding: 30px; border-radius: 12px; margin: 30px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-left: 5px solid var(--accent-purple); }
+        .exercise-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .exercise-number { font-size: 1.5rem; font-weight: 700; color: var(--accent-purple); }
+        .difficulty-badge { padding: 6px 15px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; }
+        .diff-beginner { background: #C8E6C9; color: var(--success-green); }
+        .diff-intermediate { background: #FFF9C4; color: #F57F17; }
+        .diff-advanced { background: #FFCDD2; color: var(--danger-red); }
+        .question { font-size: 1.1rem; font-weight: 600; margin: 15px 0; color: var(--text-dark); }
+        .case-scenario { background: #F3E5F5; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 4px solid var(--accent-purple); }
+        .device-data-box { background: #E8F5E9; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 4px solid var(--success-green); }
+        .alert-box { background: #FFEBEE; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 4px solid var(--danger-red); }
+        .watch-screen { background: #1E1E1E; color: white; padding: 20px; border-radius: 15px; margin: 15px 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .answer-space { background: white; border: 2px solid #DDD; border-radius: 8px; padding: 15px; margin: 15px 0; min-height: 100px; }
+        .answer-space textarea { width: 100%; min-height: 80px; border: none; font-family: Arial, sans-serif; font-size: 1rem; resize: vertical; }
+        .multiple-choice { margin: 15px 0; }
+        .choice { display: block; padding: 12px; margin: 8px 0; background: var(--page-bg); border-radius: 6px; cursor: pointer; transition: all 0.3s; }
+        .choice:hover { background: #F3E5F5; }
+        .choice input[type="radio"], .choice input[type="checkbox"] { margin-right: 10px; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .data-table th, .data-table td { padding: 12px; text-align: left; border: 1px solid #DDD; }
+        .data-table th { background: var(--accent-purple); color: white; }
+        .data-table tr:nth-child(even) { background: var(--page-bg); }
+        .tips-box { background: #FFF9E6; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid var(--warning-yellow); }
+        .metric-card { background: linear-gradient(135deg, #E8EAF6, #C5CAE9); padding: 15px; border-radius: 10px; margin: 10px 0; }
+        .metric-value { font-size: 2rem; font-weight: 700; color: var(--accent-purple); }
+        .metric-label { font-size: 0.9rem; color: var(--text-light); margin-top: 5px; }
+        .timeline { position: relative; padding-left: 30px; margin: 20px 0; }
+        .timeline-item { position: relative; padding: 15px 0; border-left: 2px solid var(--accent-purple); padding-left: 20px; margin-left: -20px; }
+        .timeline-item:before { content: '●'; position: absolute; left: -8px; color: var(--accent-purple); font-size: 1rem; background: white; }
+        .btn { display: inline-block; padding: 12px 25px; background: var(--accent-purple); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin: 10px 5px; transition: all 0.3s; }
+        .btn:hover { background: #6A1B9A; }
+        .footer { background: var(--accent-purple); color: white; padding: 30px 20px; text-align: center; margin-top: 60px; }
+        @media print { .no-print { display: none; } }
+        @media (max-width: 768px) { .header h1 { font-size: 1.8rem; } .exercise-header { flex-direction: column; align-items: flex-start; gap: 10px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⌚ Workbook 6.2: Wearables & Monitoring</h1>
+        <div class="header-meta">
+            <strong>Device Data Interpretation & Clinical Integration</strong><br>
+            Module 2: Clinical Applications | Week 6
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- LEARNING OBJECTIVES -->
+        <div class="info-section">
+            <h2 class="section-title">Learning Objectives</h2>
+            <ul class="objective-list">
+                <li>Interpret AI-generated alerts from consumer wearable devices (Apple Watch, Fitbit, Samsung Galaxy Watch)</li>
+                <li>Evaluate atrial fibrillation detection algorithms and determine appropriate clinical responses</li>
+                <li>Assess data quality, accuracy, and limitations of consumer-grade wearables</li>
+                <li>Integrate wearable data into clinical workflows and electronic health records</li>
+                <li>Design patient education and engagement strategies for wearable device use</li>
+                <li>Develop protocols for managing false positives and addressing patient concerns</li>
+            </ul>
+        </div>
+
+        <!-- EXERCISE 1 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 1</span>
+                <span class="difficulty-badge diff-beginner">Beginner</span>
+            </div>
+            <h3>Apple Watch AFib Alert - Initial Evaluation</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                A 68-year-old woman presents to your clinic with a printout from her Apple Watch showing irregular rhythm notifications. She has no prior cardiac history and is asymptomatic.
+                
+                <div class="watch-screen" style="margin-top: 15px;">
+                    <strong style="font-size: 1.2rem;">Irregular Rhythm Notification</strong>
+                    <div style="margin: 15px 0; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                        <p style="margin: 8px 0;">⚠️ <strong>Your heart rhythm showed signs of atrial fibrillation (AFib)</strong></p>
+                        <p style="margin: 8px 0; font-size: 0.9rem;">Detected: 2:47 AM | Duration: 2h 18m</p>
+                        <p style="margin: 8px 0; font-size: 0.9rem;">Heart Rate: 92-115 bpm during episode</p>
+                        <p style="margin: 8px 0; font-size: 0.9rem; opacity: 0.8;">This notification is based on your heart rhythm measured by your Apple Watch. It is not a diagnosis.</p>
+                    </div>
+                    <div style="font-size: 0.85rem; opacity: 0.7; margin-top: 10px;">
+                        Additional episodes detected in past 7 days: 4<br>
+                        Avg episode duration: 1h 45m<br>
+                        Baseline resting HR: 68 bpm
+                    </div>
+                </div>
+                
+                <p style="margin-top: 15px;"><strong>Patient Information:</strong></p>
+                <ul style="margin-left: 30px; line-height: 1.8;">
+                    <li>Age: 68 years, Female</li>
+                    <li>No prior cardiac history, no palpitations</li>
+                    <li>Medical history: Hypertension (controlled), Type 2 diabetes</li>
+                    <li>Medications: Lisinopril 10mg, Metformin 1000mg BID</li>
+                    <li>CHA₂DS₂-VASc score: 4 (Age 1, Female 1, HTN 1, DM 1)</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                Question 1.1: What is your initial clinical assessment of the Apple Watch notification?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Consider: reliability of detection, clinical significance, urgency of evaluation..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 1.2: What immediate diagnostic workup would you order?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="checkbox" value="a">
+                    A) 12-lead ECG in clinic today
+                </label>
+                <label class="choice">
+                    <input type="checkbox" value="b">
+                    B) 24-48 hour Holter monitor
+                </label>
+                <label class="choice">
+                    <input type="checkbox" value="c">
+                    C) 30-day event monitor or patch
+                </label>
+                <label class="choice">
+                    <input type="checkbox" value="d">
+                    D) Echocardiogram
+                </label>
+                <label class="choice">
+                    <input type="checkbox" value="e">
+                    E) No testing needed - watch data is sufficient
+                </label>
+            </div>
+
+            <div class="question">
+                Question 1.3: Given her CHA₂DS₂-VASc score of 4, what are your anticoagulation considerations?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss: threshold for anticoagulation, risk-benefit analysis, need for confirmation..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 1.4: How would you counsel the patient about the reliability of Apple Watch AFib detection?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Address: sensitivity/specificity, false positives, limitations, next steps..."></textarea>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 Clinical Pearl:</strong> Apple Watch AFib algorithm (validated in Apple Heart Study): Sensitivity 84%, Specificity 99.6%, PPV 71% in high-risk populations. FDA-cleared for AFib screening but not diagnostic. Always confirm with clinical-grade ECG.
+            </div>
+        </div>
+
+        <!-- EXERCISE 2 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 2</span>
+                <span class="difficulty-badge diff-intermediate">Intermediate</span>
+            </div>
+            <h3>Wearable Data Quality Assessment</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                55-year-old marathon runner using Garmin Forerunner presents concerned about heart rate data showing frequent "abnormal" readings during runs. He brings 30 days of data:
+                
+                <table class="data-table" style="margin-top: 15px;">
+                    <tr>
+                        <th>Metric</th>
+                        <th>Wearable Data</th>
+                        <th>Clinic Measurement</th>
+                        <th>Variance</th>
+                    </tr>
+                    <tr>
+                        <td>Resting HR</td>
+                        <td>52 bpm (avg)</td>
+                        <td>54 bpm</td>
+                        <td>-2 bpm</td>
+                    </tr>
+                    <tr>
+                        <td>Max HR (running)</td>
+                        <td>186 bpm</td>
+                        <td>N/A</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Reported "spikes"</td>
+                        <td>15 episodes >200 bpm</td>
+                        <td>N/A</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Blood Pressure</td>
+                        <td>118/76 mmHg (avg)</td>
+                        <td>122/78 mmHg</td>
+                        <td>-4/-2 mmHg</td>
+                    </tr>
+                    <tr>
+                        <td>SpO2</td>
+                        <td>96-98%</td>
+                        <td>99%</td>
+                        <td>-1 to -3%</td>
+                    </tr>
+                </table>
+                
+                <div class="device-data-box" style="margin-top: 15px;">
+                    <strong>📊 Data Quality Indicators:</strong>
+                    <ul style="margin-top: 10px; line-height: 1.8;">
+                        <li><strong>Motion Artifacts:</strong> 23% of readings flagged during high-intensity exercise</li>
+                        <li><strong>Poor Contact:</strong> 8% of readings with "low confidence" flag</li>
+                        <li><strong>Environmental:</strong> Cold weather runs (45°F) show higher artifact rate</li>
+                        <li><strong>Device Position:</strong> Worn loosely during runs per patient report</li>
+                        <li><strong>HR Spikes Pattern:</strong> All >200 bpm readings lasted <10 seconds, occurred during arm swing motion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question">
+                Question 2.1: Analyze the data quality issues. What are the likely causes of the HR "spikes"?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Identify artifact sources: motion, contact, cold vasoconstriction, device limitations..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 2.2: How do you differentiate true arrhythmia from motion artifact in wearable data?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss: pattern recognition, duration, context, correlation with symptoms, validation methods..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 2.3: What guidance would you give this patient about optimal wearable use?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Cover: device fit, environmental factors, when to trust data, when to seek evaluation..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 2.4: Design a decision tree for when to pursue formal cardiac evaluation based on wearable alerts.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Create algorithm: symptom correlation, duration, pattern, risk factors, reproducibility..."></textarea>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 Key Consideration:</strong> Optical HR sensors (photoplethysmography) have accuracy ±5-10 bpm at rest, but error increases significantly with motion, cold, dark skin tone, tattoos, and poor fit. Motion artifact is the #1 cause of false alerts in athletic populations.
+            </div>
+        </div>
+
+        <!-- EXERCISE 3 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 3</span>
+                <span class="difficulty-badge diff-advanced">Advanced</span>
+            </div>
+            <h3>Multi-Device Data Integration & Clinical Decision-Making</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                72-year-old man with history of HFrEF (EF 35%), paroxysmal AFib, and hypertension. He uses multiple devices and brings aggregated data to annual visit:
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0;">
+                    <div class="metric-card">
+                        <div class="metric-value">14,847</div>
+                        <div class="metric-label">📱 Apple Watch<br>Avg Daily Steps (↑22% from last year)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">7.2h</div>
+                        <div class="metric-label">😴 Sleep Monitor<br>Avg Sleep Duration (goal: 7-9h)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">64 bpm</div>
+                        <div class="metric-label">❤️ Resting HR<br>(Well controlled, was 78 bpm last year)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">87%</div>
+                        <div class="metric-label">💊 Smart Pill Bottle<br>Medication Adherence (past 90 days)</div>
+                    </div>
+                </div>
+                
+                <div class="alert-box" style="margin-top: 15px;">
+                    <strong>🚨 Concerning Findings:</strong>
+                    <ul style="margin-top: 10px; line-height: 1.8;">
+                        <li><strong>AFib Episodes:</strong> Watch detected 8 AFib episodes in past month (previously 2-3/month)</li>
+                        <li><strong>Episode Duration:</strong> Average duration increased from 45min to 2h 15min</li>
+                        <li><strong>BP Trending Up:</strong> Home BP monitor shows gradual increase: 128/76 → 138/82 mmHg over 3 months</li>
+                        <li><strong>Weight Stable:</strong> Smart scale shows 0.8 kg variation (no concerning trend)</li>
+                        <li><strong>Sleep Disruption:</strong> Increased nighttime awakenings (2.3 → 4.1 per night)</li>
+                        <li><strong>Medication Gaps:</strong> 13% missed doses, clustered around weekends</li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 15px;"><strong>Current Medications:</strong> Carvedilol 12.5mg BID, Lisinopril 20mg daily, Apixaban 5mg BID, Furosemide 20mg daily, Spironolactone 25mg daily</p>
+            </div>
+
+            <div class="question">
+                Question 3.1: Synthesize the multi-device data. What patterns emerge and what are your clinical concerns?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Integrate: AFib burden increase, BP elevation, sleep disruption, medication adherence. Identify relationships..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 3.2: How does the increased AFib burden (8 episodes/month, longer duration) change your management?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Consider: anticoagulation adequacy, rate vs rhythm control, catheter ablation candidacy, medication optimization..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 3.3: The medication adherence shows weekend clustering. How do you address this with wearable data?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss: patient education, habit formation, technology-assisted reminders, barriers identification..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 3.4: Design a personalized monitoring plan using his wearable devices for the next 3 months.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Specify: monitoring frequency, alert thresholds, response protocols, follow-up intervals, goals..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 3.5: Calculate the potential impact on outcomes. If wearable-guided management prevents one hospitalization, what is the ROI?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Estimate: device costs, monitoring time, vs hospitalization costs (~$15,000), quality of life impact..."></textarea>
+            </div>
+        </div>
+
+        <!-- EXERCISE 4 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 4</span>
+                <span class="difficulty-badge diff-intermediate">Intermediate</span>
+            </div>
+            <h3>False Positive Management & Patient Anxiety</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                42-year-old healthy woman received multiple Samsung Galaxy Watch AFib alerts over 2 weeks. She's now extremely anxious, checking her watch every 30 minutes, and experiencing palpitations from anxiety.
+                
+                <div class="timeline" style="margin-top: 15px;">
+                    <div class="timeline-item">
+                        <strong>Week 1:</strong> First AFib alert at 11 PM. Patient asymptomatic, was watching TV. Checked pulse - felt regular. Went to ER - ECG normal sinus rhythm.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Week 1 (2 days later):</strong> Two more alerts during day. Checked pulse both times - felt regular. Primary care visit - ECG normal.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Week 2:</strong> Five alerts in 3 days. Now experiencing chest tightness and palpitations from anxiety. Sleep disturbed checking watch. Urgent cardiology referral.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Your Evaluation:</strong> 48-hour Holter monitor - NO AFib detected. Frequent PACs noted (3% burden). All watch alerts during PAC episodes or motion artifact.
+                    </div>
+                </div>
+                
+                <p style="margin-top: 15px;"><strong>Patient Status:</strong></p>
+                <ul style="margin-left: 30px; line-height: 1.8;">
+                    <li>No cardiac risk factors, no family history</li>
+                    <li>Echo: Normal structure and function, EF 60%</li>
+                    <li>Holter: NSR with PACs, no AFib</li>
+                    <li>Now has health anxiety and obsessive watch checking</li>
+                    <li>Considering turning off watch AFib feature but fears "missing something"</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                Question 4.1: Explain the likely cause of false positive AFib alerts in this patient.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Discuss: PAC burden, algorithm limitations, PPV in low-risk populations, motion artifact..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 4.2: How do you counsel the patient about the balance of benefit vs harm from continuous monitoring?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Address: appropriate use, psychological impact, when alerts are helpful vs harmful, anxiety management..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 4.3: Calculate the pre-test and post-test probability of AFib given negative Holter.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Use: Age 42, no risk factors → Pre-test probability ~1-2%. Watch PPV in low-risk ~10-30%. Post-Holter probability?"></textarea>
+            </div>
+
+            <div class="question">
+                Question 4.4: What are your recommendations for watch settings and monitoring moving forward?
+            </div>
+            <div class="multiple-choice">
+                <label class="choice">
+                    <input type="radio" name="recommendation" value="a">
+                    A) Continue AFib monitoring as is - alerts are valuable screening
+                </label>
+                <label class="choice">
+                    <input type="radio" name="recommendation" value="b">
+                    B) Disable AFib monitoring entirely - causing more harm than good
+                </label>
+                <label class="choice">
+                    <input type="radio" name="recommendation" value="c">
+                    C) Keep enabled but counsel to only respond to symptomatic alerts
+                </label>
+                <label class="choice">
+                    <input type="radio" name="recommendation" value="d">
+                    D) Disable for 3-6 months, reassess if symptoms develop
+                </label>
+            </div>
+
+            <div class="question">
+                Question 4.5: Design a patient education handout: "When to Trust Your Wearable Alerts."
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Create guidance on: alert interpretation, symptom correlation, when to seek care, avoiding anxiety..."></textarea>
+            </div>
+
+            <div class="tips-box">
+                <strong>💡 Critical Concept:</strong> PPV of AFib detection drops dramatically in low-risk populations. In patients <50 with no risk factors, PPV may be <20%, meaning 80% of alerts are false positives. Always consider pre-test probability. Health anxiety from false alerts is a real clinical problem.
+            </div>
+        </div>
+
+        <!-- EXERCISE 5 -->
+        <div class="exercise-box">
+            <div class="exercise-header">
+                <span class="exercise-number">Exercise 5</span>
+                <span class="difficulty-badge diff-advanced">Advanced</span>
+            </div>
+            <h3>Wearables Program Implementation & EHR Integration</h3>
+            
+            <div class="case-scenario">
+                <strong>Case Scenario:</strong><br>
+                Your health system (5 cardiologists, 200,000 patients) is launching a wearables data integration program. Goals: improve AFib detection, reduce unnecessary visits, enhance patient engagement.
+                
+                <p style="margin-top: 15px;"><strong>Current Challenges:</strong></p>
+                <ul style="margin-left: 30px; line-height: 1.8;">
+                    <li>Patients bringing wearable data to visits with no systematic review process</li>
+                    <li>Inconsistent advice from different providers about responding to alerts</li>
+                    <li>Emergency department visits for false positive alerts (estimated 40 visits/year, cost: $2,000 per visit)</li>
+                    <li>Missed opportunities to detect AFib in high-risk patients</li>
+                    <li>No infrastructure for remote wearable data review</li>
+                    <li>EHR doesn't support wearable data import</li>
+                </ul>
+                
+                <p style="margin-top: 15px;"><strong>Available Resources:</strong></p>
+                <ul style="margin-left: 30px; line-height: 1.8;">
+                    <li>$150,000 budget for Year 1 implementation</li>
+                    <li>IT support for EHR integration (Epic system)</li>
+                    <li>Potential to hire 0.5 FTE nurse for remote monitoring</li>
+                    <li>Apple Health, Samsung Health, Fitbit API access</li>
+                    <li>Patient population: 15,000 with smartwatches (estimated)</li>
+                </ul>
+            </div>
+
+            <div class="question">
+                Question 5.1: Design your wearables integration program. What are the key components?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Include: patient enrollment, data flow, triage protocols, provider training, patient education, quality metrics..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.2: Create a risk stratification algorithm for automated wearable alert triage.
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Define: Low/Medium/High risk criteria, response protocols for each tier, escalation pathways..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.3: How will you integrate wearable data into Epic EHR? What data elements are priority?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Specify: data categories (HR, AFib alerts, activity, sleep), display format, alert generation, workflow integration..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.4: Develop patient selection criteria. Who should be enrolled in remote wearable monitoring?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Define inclusion criteria (risk factors, device ownership) and exclusion criteria (anxiety, technology literacy)..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.5: Calculate projected ROI. What cost savings and quality improvements do you expect?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Estimate: prevented ED visits (value: $80,000/year), early AFib detection, medication adherence, reduced unnecessary testing..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.6: Design your quality metrics. How will you measure program success?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Define: clinical outcomes (AFib detection rate), operational metrics (alert response time), patient satisfaction, cost effectiveness..."></textarea>
+            </div>
+
+            <div class="question">
+                Question 5.7: What are potential legal/liability considerations with wearable data integration?
+            </div>
+            <div class="answer-space">
+                <textarea placeholder="Address: duty to monitor, documentation requirements, false negatives, data accuracy disclaimers, informed consent..."></textarea>
+            </div>
+        </div>
+
+        <!-- SELF-ASSESSMENT CHECKLIST -->
+        <div class="info-section">
+            <h2 class="section-title">Self-Assessment Checklist</h2>
+            <ul class="objective-list">
+                <li>✓ Interpret consumer wearable alerts and determine appropriate clinical responses</li>
+                <li>✓ Differentiate true cardiac events from motion artifact and false positives</li>
+                <li>✓ Understand the limitations and accuracy of optical heart rate sensors</li>
+                <li>✓ Apply Bayesian reasoning to pre-test and post-test probability in alert interpretation</li>
+                <li>✓ Counsel patients about appropriate wearable use and when to seek evaluation</li>
+                <li>✓ Manage health anxiety and false positive-related distress</li>
+                <li>✓ Integrate multi-device data for comprehensive patient assessment</li>
+                <li>✓ Design clinical workflows for wearable data integration into practice</li>
+            </ul>
+        </div>
+
+        <!-- CLINICAL EVIDENCE -->
+        <div class="info-section">
+            <h2 class="section-title">Key Studies & Evidence</h2>
+            <ul style="line-height: 2;">
+                <li><strong>Apple Heart Study (2019):</strong> 419,297 participants; 0.52% received AFib notifications, PPV 84% on subsequent ECG patch. Led to FDA clearance.</li>
+                <li><strong>Fitbit Heart Study (2020):</strong> PPV 98% for AFib detection algorithm in population-based screening.</li>
+                <li><strong>WATCH AF Trial (2021):</strong> Apple Watch screening increased AFib diagnosis rate by 3-fold vs usual care in high-risk population.</li>
+                <li><strong>Huawei Heart Study (2020):</strong> 187,912 participants in China; sensitivity 91.6%, specificity 94.8% for AFib detection.</li>
+                <li><strong>mSToPS Trial (2018):</strong> Smartphone-based ECG monitoring detected AFib in 3.0% vs 0.6% in control group.</li>
+            </ul>
+        </div>
+
+        <!-- ADDITIONAL RESOURCES -->
+        <div class="info-section">
+            <h2 class="section-title">Additional Resources</h2>
+            
+            <div style="background: #F3E5F5; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid var(--accent-purple);">
+                <strong>📚 Clinical Guidelines & Recommendations:</strong>
+                <ul style="margin-top: 10px; line-height: 2;">
+                    <li>AHA Scientific Statement: Wearable Devices for Cardiac Monitoring (2022)</li>
+                    <li>ACC Expert Consensus: Mobile Health in Cardiovascular Medicine (2021)</li>
+                    <li>ESC Position Paper: Digital Health in Cardiology (2021)</li>
+                    <li>FDA Guidance: Clinical Decision Support Software (2022)</li>
+                </ul>
+            </div>
+
+            <div style="background: #FFF9E6; padding: 20px; border-radius: 8px; margin: 20px 0; border-left: 4px solid var(--warning-yellow);">
+                <strong>⚠️ Important Disclaimers for Patient Education:</strong>
+                <ul style="margin-top: 10px; line-height: 1.8;">
+                    <li>Wearable devices are screening tools, not diagnostic devices</li>
+                    <li>Always confirm clinically significant alerts with medical-grade monitoring</li>
+                    <li>Motion artifact is common - not every alert requires emergency evaluation</li>
+                    <li>Absence of alerts does not rule out cardiac disease</li>
+                    <li>Patients should not alter medications based solely on wearable data</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="no-print" style="text-align: center; margin: 40px 0;">
+            <a href="javascript:window.print()" class="btn">🖨️ Print Workbook</a>
+            <a href="index.html" class="btn">← Back to Workbooks</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>Workbook 6.2: Wearables & Monitoring</h3>
+        <p style="margin-top: 10px;">Module 2: Clinical Applications | Week 6</p>
+        <p style="margin-top: 15px;">📧 support@cardioailive.com | 📱 +1 (614) 967-8728</p>
+        <p style="margin-top: 30px; opacity: 0.7;">© 2024 Cardio AI Global Leadership Program</p>
+    </div>
+</body>
+</html>
